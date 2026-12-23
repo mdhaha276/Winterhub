@@ -1,0 +1,54 @@
+-- WINTER HUB ❄️
+-- MM2 Custom Game
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "WinterHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(520, 350)
+frame.Position = UDim2.new(0.5, -260, 0.5, -175)
+frame.BackgroundColor3 = Color3.fromRGB(20, 28, 43)
+frame.Parent = gui
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 14)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 55)
+title.BackgroundTransparency = 1
+title.Text = "❄ WINTER HUB"
+title.TextColor3 = Color3.fromRGB(150, 220, 255)
+title.TextSize = 25
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+local tabs = {"Home", "Farm", "ESP", "Sheriff", "Stats", "Settings"}
+
+for i, name in ipairs(tabs) do
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.fromOffset(145, 38)
+    button.Position = UDim2.fromOffset(15, 65 + (i-1)*44)
+    button.Text = name
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.BackgroundColor3 = Color3.fromRGB(42, 65, 90)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.Parent = frame
+    Instance.new("UICorner", button).CornerRadius = UDim.new(0, 8)
+end
+
+local visible = true
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then return end
+    if input.KeyCode == Enum.KeyCode.LeftControl
+    or input.KeyCode == Enum.KeyCode.RightControl then
+        visible = not visible
+        frame.Visible = visible
+    end
+end)
